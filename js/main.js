@@ -1,5 +1,8 @@
 /* YKS static site — header, mobile menu, scroll reveal, contact form (Formspree) */
 (() => {
+  // JS is running → enable progressive reveal (no-JS keeps content visible)
+  document.documentElement.classList.add('js');
+
   // 1) Header scroll state
   const header = document.querySelector('.site-header');
   const onScrollHeader = () => header.classList.toggle('scrolled', window.scrollY > 24);
@@ -59,6 +62,10 @@
     if (i > 0) el.style.transitionDelay = Math.min(i * 0.05, 0.35) + 's';
     io.observe(el);
   });
+  // Safety net: never leave content hidden. If IO hasn't revealed by ~1s, show all.
+  setTimeout(() => {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }, 1200);
 
   // 5) Contact form via Formspree
   const form = document.querySelector('.contact-form form');
