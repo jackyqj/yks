@@ -1,8 +1,0 @@
-.env
-.next/
-.open-next/
-.wrangler/
-node_modules/
-dev.log
-server.log
-
