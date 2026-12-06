@@ -67,30 +67,39 @@
     revealEls.forEach((el) => el.classList.add('visible'));
   }, 1200);
 
-  // 5) Contact form via Formspree
-  const form = document.querySelector('.contact-form form');
+  // 5) Contact form via Formspree (vanilla fetch; endpoint from body[data-formspree])
+  // IMPORTANT: select the <form>, not the inner .form div — submit only fires on <form>.
+  const form = document.querySelector('form.contact-form');
   const FORMSPREE_ID = document.body.dataset.formspree;
-  if (form && FORMSPREE_ID) {
+  if (form && FORMSPREE_ID && FORMSPREE_ID !== 'YOUR_FORMSPREE_ID') {
     const errBox = form.querySelector('.form-error');
     const statusBox = document.getElementById('form-success');
     const errText = form.querySelector('.form-error-text');
     const btn = form.querySelector('button[type=submit]');
     const originalBtn = btn.innerHTML;
 
+    const showError = (msg) => {
+      errText.textContent = msg;
+      errBox.classList.add('show');
+      errBox.style.display = 'flex';
+    };
+    const hideError = () => {
+      errBox.classList.remove('show');
+      errBox.style.display = 'none';
+      errText.textContent = '';
+    };
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      errBox.classList.add('show');
-      errBox.style.display = 'none';
+      hideError();
 
       const data = Object.fromEntries(new FormData(form).entries());
       if (!data.name || !data.email || !data.message) {
-        errText.textContent = '请填写姓名、邮箱与咨询内容。';
-        errBox.style.display = 'flex';
+        showError('请填写姓名、邮箱与咨询内容。');
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-        errText.textContent = '邮箱格式不正确。';
-        errBox.style.display = 'flex';
+        showError('邮箱格式不正确。');
         return;
       }
 
@@ -103,12 +112,18 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(data),
         });
-        if (!res.ok) throw new Error('提交失败');
+        let payload = null;
+        try { payload = await res.json(); } catch (_) { /* non-JSON */ }
+        if (!res.ok) {
+          const msg = (payload && payload.errors && payload.errors[0] && payload.errors[0].message)
+            || (payload && payload.error)
+            || '提交失败，请稍后重试。';
+          throw new Error(msg);
+        }
         form.style.display = 'none';
         statusBox.classList.add('show');
       } catch (err) {
-        errText.textContent = '提交失败，请稍后重试。';
-        errBox.style.display = 'flex';
+        showError(err && err.message ? err.message : '提交失败，请稍后重试。');
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalBtn;
@@ -120,6 +135,7 @@
     if (again) {
       again.addEventListener('click', () => {
         form.reset();
+        hideError();
         form.style.display = '';
         statusBox.classList.remove('show');
       });
@@ -235,8 +251,8 @@
     const recPoints = diagnose.querySelector('.diag-rec-points');
     const fillBtn = diagnose.querySelector('.diag-fill');
     const resetBtn = diagnose.querySelector('.diag-reset');
-    const form = document.querySelector('.contact-form form');
-    const messageField = form && form.querySelector('textarea[name=message]');
+    const contactForm = document.querySelector('form.contact-form');
+    const messageField = contactForm && contactForm.querySelector('textarea[name=message]');
     const answers = {};
 
     const DATA_NOTE = {
@@ -294,7 +310,7 @@
       resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    if (fillBtn && form && messageField) {
+    if (fillBtn && contactForm && messageField) {
       fillBtn.addEventListener('click', () => {
         const lines = [
           '【AI 落地需求诊断】',
