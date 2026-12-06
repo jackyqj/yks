@@ -20,12 +20,14 @@
         ? '<svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'
         : '<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
     });
+    const closeMenu = () => {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    };
     // close on link click
     mobileMenu.addEventListener('click', (e) => {
-      if (e.target.closest('a')) {
-        mobileMenu.classList.remove('open');
-        mobileMenu.querySelector('a.active');
-      }
+      if (e.target.closest('a')) closeMenu();
     });
   }
 
@@ -33,7 +35,7 @@
   const navLinks = document.querySelectorAll('.nav a[href^="#"], .mobile-menu a[href^="#"]');
   const sections = Array.from(document.querySelectorAll('section[id]'));
   const onScrollActive = () => {
-    let current = 'about';
+    let current = 'services';
     sections.forEach((s) => {
       const r = s.getBoundingClientRect();
       if (r.top <= 120 && r.bottom > 120) current = s.id;
@@ -189,7 +191,7 @@
               log.hidden = false;
               runBtn.disabled = false;
               running = false;
-              runBtn.textContent = '▶ 再运行一次';
+              runBtn.textContent = '再运行一次';
             }, 350);
           }
         }, 420 * i);

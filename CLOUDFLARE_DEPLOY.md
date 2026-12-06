@@ -8,7 +8,7 @@
 2. 构建配置填：
    - **构建命令**：`# 留空，纯静态无需构建`
    - **构建输出目录**：`/` （即仓库根目录，index.html 所在处）
-3. 设好 Custom Domain `www.yksit.com`。
+3. 设好 Custom Domain `yksit.com`（当前生产以根域名为准；www 是否另接由运营决定）。
 
 > 若 Pages 需要明确目录，也可以把 `index.html`、`css/`、`js/`、`assets/`、`robots.txt`、`sitemap.xml` 放到一个 `site/` 目录，再让 Pages 输出该目录。当前结构在根目录，直接部署即可。
 
