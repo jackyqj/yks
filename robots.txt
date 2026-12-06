@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.yksit.com/sitemap.xml
+Sitemap: https://yksit.com/sitemap.xml

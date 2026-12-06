@@ -9,7 +9,7 @@
 ├── index.html        # 整站页面（含 SEO metadata + JSON-LD）
 ├── css/style.css     # 品牌主题样式（水墨极简）
 ├── js/main.js        # 导航、移动菜单、滚动动画、联系表单、AI 落地交互
-├── assets/           # 静态图片（YKS.webp）
+├── assets/           # 图片与自托管字体子集（fonts/*.woff2）
 ├── robots.txt
 ├── sitemap.xml
 └── wrangler.jsonc    # Cloudflare 部署配置
