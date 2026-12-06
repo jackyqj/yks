@@ -13,21 +13,38 @@
   const menuBtn = document.querySelector('.menu-btn');
   const mobileMenu = document.querySelector('.mobile-menu');
   if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
+    const setMenuIcon = (open) => {
       menuBtn.innerHTML = open
-        ? '<svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'
-        : '<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-    });
+        ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+        : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+      menuBtn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    };
     const closeMenu = () => {
       mobileMenu.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+      document.body.classList.remove('menu-open');
+      setMenuIcon(false);
     };
+    const openMenu = () => {
+      mobileMenu.classList.add('open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('menu-open');
+      setMenuIcon(true);
+    };
+    menuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('open')) closeMenu();
+      else openMenu();
+    });
     // close on link click
     mobileMenu.addEventListener('click', (e) => {
       if (e.target.closest('a')) closeMenu();
+    });
+    // close when rotating/resizing to desktop nav
+    window.addEventListener('resize', () => {
+      if (window.matchMedia('(min-width:820px)').matches) closeMenu();
+    }, { passive: true });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
     });
   }
 
