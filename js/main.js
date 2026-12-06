@@ -125,4 +125,197 @@
       });
     }
   }
+
+  // 6) AI 落地专区交互
+
+  /* 6.1 知识库 RAG 检索演示 */
+  const ragDemo = document.querySelector('.demo-rag');
+  if (ragDemo) {
+    const input = ragDemo.querySelector('.demo-input');
+    const btn = ragDemo.querySelector('.demo-btn');
+    const result = ragDemo.querySelector('.demo-result');
+    const q = ragDemo.querySelector('.demo-query');
+    const run = () => {
+      const v = input.value.trim();
+      if (!v) { input.focus(); return; }
+      q.textContent = v;
+      result.hidden = true;
+      btn.disabled = true;
+      btn.textContent = '检索中…';
+      setTimeout(() => {
+        result.hidden = false;
+        btn.disabled = false;
+        btn.textContent = '检索';
+      }, 650);
+    };
+    btn.addEventListener('click', run);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+  }
+
+  /* 6.2 Agent 工作流演示 */
+  const agentDemo = document.querySelector('.demo-agent');
+  if (agentDemo) {
+    const runBtn = agentDemo.querySelector('.demo-run');
+    const log = agentDemo.querySelector('.demo-log');
+    const nodes = agentDemo.querySelectorAll('.flow-node');
+    let running = false;
+    runBtn.addEventListener('click', () => {
+      if (running) return;
+      running = true;
+      runBtn.disabled = true;
+      log.hidden = true;
+      nodes.forEach((n) => n.classList.remove('lit'));
+      nodes.forEach((n, i) => {
+        setTimeout(() => {
+          n.classList.add('lit');
+          if (i === nodes.length - 1) {
+            setTimeout(() => {
+              log.hidden = false;
+              runBtn.disabled = false;
+              running = false;
+              runBtn.textContent = '▶ 再运行一次';
+            }, 350);
+          }
+        }, 420 * i);
+      });
+    });
+  }
+
+  /* 6.3 智能客服演示 */
+  const chatDemo = document.querySelector('.demo-chat');
+  if (chatDemo) {
+    const win = chatDemo.querySelector('.chat-window');
+    const input = chatDemo.querySelector('.demo-input');
+    const btn = chatDemo.querySelector('.demo-btn');
+    const reply = (msg) => {
+      if (msg.includes('私有化') || msg.includes('部署') || msg.includes('安全')) {
+        return '我们支持私有化部署，数据不出企业内网，满足安全合规要求。回复「知识库」或「价格」继续体验～';
+      }
+      if (msg.includes('价格') || msg.includes('费用') || msg.includes('报价')) {
+        return '标准化套件按年订阅、起步门槛低；定制交付按方案评估。建议留下您的联系方式，顾问为您出具初步报价。';
+      }
+      if (msg.includes('知识库') || msg.includes('文档') || msg.includes('检索')) {
+        return '企业知识库支持接入制度、SOP 与历史资料，员工用自然语言即可检索并溯源引用。可在右侧诊断器里测试匹配度哦～';
+      }
+      if (msg.includes('客服') || msg.includes('营销')) {
+        return '智能客服 7×24 在线，结合产品知识应答；营销助手自动生成内容与话术，加速线索转化。';
+      }
+      return '收到！您可以试试输入「私有化」「知识库」「价格」等关键词，或点击卡片下方链接获取专属方案。';
+    };
+    const send = () => {
+      const v = input.value.trim();
+      if (!v) { input.focus(); return; }
+      const userEl = document.createElement('div');
+      userEl.className = 'chat-msg user';
+      userEl.textContent = v;
+      win.appendChild(userEl);
+      input.value = '';
+      win.scrollTop = win.scrollHeight;
+      btn.disabled = true;
+      setTimeout(() => {
+        const botEl = document.createElement('div');
+        botEl.className = 'chat-msg bot';
+        botEl.textContent = reply(v);
+        win.appendChild(botEl);
+        win.scrollTop = win.scrollHeight;
+        btn.disabled = false;
+      }, 500);
+    };
+    btn.addEventListener('click', send);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+  }
+
+  /* 6.4 交互式 AI 落地诊断 */
+  const diagnose = document.querySelector('.ai-diagnose');
+  if (diagnose) {
+    const groups = diagnose.querySelectorAll('.diag-opts');
+    const resultBox = diagnose.querySelector('.diag-result');
+    const recTitle = diagnose.querySelector('.diag-rec-title');
+    const recDesc = diagnose.querySelector('.diag-rec-desc');
+    const recPoints = diagnose.querySelector('.diag-rec-points');
+    const fillBtn = diagnose.querySelector('.diag-fill');
+    const resetBtn = diagnose.querySelector('.diag-reset');
+    const form = document.querySelector('.contact-form form');
+    const messageField = form && form.querySelector('textarea[name=message]');
+    const answers = {};
+
+    const DATA_NOTE = {
+      '纸质/零散': '数据基础较弱：建议先完成核心文档电子化与整理，再启动知识库建设——这一步我们的电子化服务可以帮您打底。',
+      '已有电子系统': '已有系统基础：标准套件可直接接入现有文档与系统数据，2–4 周即可上线验证。',
+      '数据较规范': '数据基础良好：可直接进入方案 POC 与深度定制阶段，快速看到业务效果。'
+    };
+    const RECOMMEND = {
+      '知识查找难': {
+        title: '企业知识库 · RAG 智能检索',
+        desc: '把制度、SOP、历史方案沉淀为可检索的企业知识资产，员工秒级找到答案并溯源引用。',
+        points: ['知识库 + RAG 检索应用落地', '支持私有化或云端部署', '后续可扩展为智能问答与文档助手']
+      },
+      '流程重复': {
+        title: '业务 Flow · 智能体 Agent 自动化',
+        desc: '让智能体接管重复流程：自动取数、拟稿、审批流转与报表生成，把人力释放到高价值工作。',
+        points: ['业务流程梳理与自动化改造', 'Agent 与现有业务系统深度集成', '按工单量/流程条数分阶段落地']
+      },
+      '响应慢': {
+        title: '智能客服 · 营销助手',
+        desc: '7×24 小时接待客户咨询，结合企业产品知识应答；营销侧自动生成内容与话术，加速转化。',
+        points: ['多渠道智能客服接入', '话术与内容素材自动生成', '线索识别与转人工无缝衔接']
+      },
+      '决策缺数据': {
+        title: '数据 + AI 智能决策支持',
+        desc: '打通数据孤岛，构建经营看板与智能分析，让管理层基于数据而非经验做决策。',
+        points: ['数据整合与指标体系搭建', '智能报表与经营分析', 'AI 辅助预测与预警']
+      }
+    };
+
+    groups.forEach((g) => {
+      g.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        g.querySelectorAll('button').forEach((b) => b.classList.remove('sel'));
+        btn.classList.add('sel');
+        answers[g.dataset.q] = btn.dataset.v;
+        renderResult();
+      });
+    });
+
+    function renderResult() {
+      if (!answers.industry || !answers.data || !answers.pain) return;
+      const rec = RECOMMEND[answers.pain];
+      const dataNote = DATA_NOTE[answers.data];
+      recTitle.textContent = rec.title;
+      recDesc.textContent = rec.desc;
+      recPoints.innerHTML = '';
+      [dataNote, ...rec.points].forEach((p) => {
+        const li = document.createElement('li');
+        li.innerHTML = '<span class="dot"></span>' + p;
+        recPoints.appendChild(li);
+      });
+      resultBox.hidden = false;
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    if (fillBtn && form && messageField) {
+      fillBtn.addEventListener('click', () => {
+        const lines = [
+          '【AI 落地需求诊断】',
+          '行业：' + answers.industry,
+          '数据基础：' + answers.data,
+          '核心痛点：' + answers.pain,
+          '初步建议：' + (RECOMMEND[answers.pain] ? RECOMMEND[answers.pain].title : ''),
+          '请与我联系，进一步了解该方案的落地细节。'
+        ];
+        messageField.value = lines.join('\n');
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => messageField.focus(), 600);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        groups.forEach((g) => g.querySelectorAll('button').forEach((b) => b.classList.remove('sel')));
+        Object.keys(answers).forEach((k) => delete answers[k]);
+        resultBox.hidden = true;
+      });
+    }
+  }
 })();

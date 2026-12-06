@@ -64,6 +64,7 @@
       <nav class="nav" aria-label="主导航">
         <a href="#about">关于我们</a>
         <a href="#vision">企业愿景</a>
+        <a href="#ai-landing">AI 落地</a>
         <a href="#services">核心服务</a>
         <a href="#contact">联系我们</a>
       </nav>
@@ -81,6 +82,7 @@
     <nav class="mobile-menu" aria-label="移动端导航">
       <a href="#about">关于我们</a>
       <a href="#vision">企业愿景</a>
+      <a href="#ai-landing">AI 落地</a>
       <a href="#services">核心服务</a>
       <a href="#contact">联系我们</a>
       <a class="m-contact" href="mailto:contact@yksit.com">contact@yksit.com</a>
@@ -191,6 +193,194 @@
         <!-- calligraphy slogan -->
         <div class="slogan-ink reveal">
           <p class="slogan-line slogan-big"><span class="gold">源起微光</span><span class="slogan-space">꘏</span><span>筠承万象</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI Landing ===== -->
+    <section class="section ai-landing" id="ai-landing" aria-labelledby="ai-heading">
+      <div class="container">
+        <div class="reveal">
+          <p class="kicker"><i></i>AI 落地<span class="seal-dot"></span></p>
+          <h2 class="title" id="ai-heading">以智为源 · 筠承落地</h2>
+          <p class="sub">帮企业打通 AI 落地「最后一公里」——从场景诊断、方案验证，到敏捷部署与长期陪跑，让大模型真正为业务提效，而非止步于演示。</p>
+        </div>
+
+        <!-- ===== 1) 三大落地场景 + 交互 Demo ===== -->
+        <div class="ai-scene-grid">
+          <div class="ai-scene-card reveal">
+            <div class="ai-scene-head">
+              <span class="ai-scene-icon">📚</span>
+              <div><h3>企业知识库 &amp; RAG 检索</h3><p class="ai-scene-en">Knowledge Base · RAG</p></div>
+            </div>
+            <p class="ai-scene-desc">打通内部文档、制度、SOP 与历史资料，让员工用自然语言即可秒级检索、溯源引用，知识资产真正流动起来。</p>
+            <div class="demo demo-rag">
+              <div class="demo-bar">
+                <input type="text" class="demo-input" placeholder="试试输入：报销流程是怎样的？" aria-label="知识库检索演示输入">
+                <button type="button" class="demo-btn btn btn-g">检索</button>
+              </div>
+              <div class="demo-result" hidden>
+                <p class="demo-result-q">「<span class="demo-query"></span>」的检索结果</p>
+                <ul class="demo-hits">
+                  <li><span class="hit-src">制度 · 财务报销管理办法</span><span class="hit-score">95%</span><p>员工提交报销申请后，需在 5 个工作日内附齐发票与审批单……</p></li>
+                  <li><span class="hit-src">SOP · 差旅费用处理</span><span class="hit-score">88%</span><p>差旅报销分为市内交通与异地住宿两类，超过 2000 元需部门负责人二次审批……</p></li>
+                  <li><span class="hit-src">FAQ · 常见问题</span><span class="hit-score">81%</span><p>发票抬头需与公司注册名称一致，电子发票请上传 PDF 原件……</p></li>
+                </ul>
+                <p class="demo-note"><span class="seal-dot"></span>演示数据 · 真实项目中由您企业文档构建专属知识库</p>
+              </div>
+            </div>
+            <a class="service-link" href="#ai-diagnose">探索此方案<svg class="ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          </div>
+
+          <div class="ai-scene-card reveal">
+            <div class="ai-scene-head">
+              <span class="ai-scene-icon">🤖</span>
+              <div><h3>业务 Flow · 智能体 Agent</h3><p class="ai-scene-en">Workflow · Agent</p></div>
+            </div>
+            <p class="ai-scene-desc">把重复、繁琐的业务流程交给智能体：自动取数、拟稿、审批流转、报表生成，让团队从「低价值劳动」中解放。</p>
+            <div class="demo demo-agent">
+              <div class="demo-flow">
+                <div class="flow-node" data-step="0"><span>📥</span><p>触发</p><small>新工单 / 邮件</small></div>
+                <div class="flow-line"></div>
+                <div class="flow-node" data-step="1"><span>🧠</span><p>理解</p><small>意图识别</small></div>
+                <div class="flow-line"></div>
+                <div class="flow-node" data-step="2"><span>⚙️</span><p>执行</p><small>取数 · 拟稿 · 流转</small></div>
+                <div class="flow-line"></div>
+                <div class="flow-node" data-step="3"><span>✅</span><p>输出</p><small>报表 / 审批单</small></div>
+              </div>
+              <button type="button" class="demo-btn btn btn-g demo-run">▶ 模拟运行一次</button>
+              <p class="demo-log" hidden>智能体已自动完成：读取工单 → 匹配流程 → 生成审批单 → 通知负责人（演示）</p>
+            </div>
+            <a class="service-link" href="#ai-diagnose">探索此方案<svg class="ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          </div>
+
+          <div class="ai-scene-card reveal">
+            <div class="ai-scene-head">
+              <span class="ai-scene-icon">💬</span>
+              <div><h3>智能客服 &amp; 营销助手</h3><p class="ai-scene-en">AI Service · Marketing</p></div>
+            </div>
+            <p class="ai-scene-desc">7×24 小时接待客户咨询，结合企业产品知识应答自如；营销侧自动生成内容素材与话术，加速线索转化。</p>
+            <div class="demo demo-chat">
+              <div class="chat-window">
+                <div class="chat-msg bot">您好，我是源筠昇智能助手，很高兴为您服务～</div>
+                <div class="chat-msg bot">请问您想了解哪方面的业务？可以输入如「私有化部署」试试。</div>
+              </div>
+              <div class="chat-bar">
+                <input type="text" class="demo-input" placeholder="输入消息，如：私有化部署" aria-label="智能客服演示输入">
+                <button type="button" class="demo-btn btn btn-g">发送</button>
+              </div>
+            </div>
+            <a class="service-link" href="#ai-diagnose">探索此方案<svg class="ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+
+        <!-- ===== 2) 标准化 vs 定制化 ===== -->
+        <div class="ai-compare reveal">
+          <div class="ai-compare-head">
+            <h3>开箱即用，或深度定制？</h3>
+            <p>两种交付模式，总有一种适合您当前阶段——也可组合推进、循序渐进。</p>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-card compare-lite">
+              <p class="compare-tag">轻 · 快 · 稳</p>
+              <h4>标准化智能套件</h4>
+              <ul>
+                <li><span class="dot"></span>企业知识库 / 智能客服开箱即用</li>
+                <li><span class="dot"></span>2–4 周快速上线，按年订阅</li>
+                <li><span class="dot"></span>低门槛起步，见效快、风险低</li>
+                <li><span class="dot"></span>支持私有化或云端部署</li>
+              </ul>
+            </div>
+            <div class="compare-vs">VS</div>
+            <div class="compare-card compare-pro">
+              <p class="compare-tag">深 · 全 · 远</p>
+              <h4>全流程定制交付</h4>
+              <ul>
+                <li><span class="dot"></span>场景挖掘 + 架构设计 + 定制开发</li>
+                <li><span class="dot"></span>Agent 工作流与业务系统深度集成</li>
+                <li><span class="dot"></span>私有化部署、微调与安全合规</li>
+                <li><span class="dot"></span>从 POC 到上线陪跑的端到端服务</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 3) 落地四步法 ===== -->
+        <div class="ai-steps reveal">
+          <h3 class="ai-steps-title">AI 落地四步法</h3>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">壹</span>
+              <h4>场景诊断</h4>
+              <p>梳理业务流程与数据现状，锁定 ROI 最高、最容易见效的 AI 切入点。</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">贰</span>
+              <h4>方案 POC</h4>
+              <p>用真实业务数据快速验证方案效果，1–2 周内给出可量化的试点结论。</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">叁</span>
+              <h4>敏捷集成</h4>
+              <p>以敏捷迭代方式接入现有系统，小步快跑，随上随用，风险可控。</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">肆</span>
+              <h4>陪跑迭代</h4>
+              <p>上线不是终点：持续调优提示词、知识库与模型效果，陪跑至业务真正跑起来。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 4) 交互式 AI 落地诊断 ===== -->
+        <div class="ai-diagnose reveal" id="ai-diagnose">
+          <div class="ai-diagnose-head">
+            <p class="kicker"><i></i>60 秒自测<span class="seal-dot"></span></p>
+            <h3>您的企业适合哪种 AI 落地方式？</h3>
+            <p class="sub">回答三个问题，立即获得初步落地方案建议，并可一键带入咨询表单。</p>
+          </div>
+          <div class="diag-body">
+            <div class="diag-q">
+              <p class="diag-q-title">1. 您所属的行业</p>
+              <div class="diag-opts" data-q="industry">
+                <button type="button" data-v="制造业">制造业</button>
+                <button type="button" data-v="金融">金融</button>
+                <button type="button" data-v="零售电商">零售电商</button>
+                <button type="button" data-v="专业服务">专业服务</button>
+                <button type="button" data-v="其他">其他</button>
+              </div>
+            </div>
+            <div class="diag-q">
+              <p class="diag-q-title">2. 当前的数据与系统基础</p>
+              <div class="diag-opts" data-q="data">
+                <button type="button" data-v="纸质/零散">以纸质与零散文件为主</button>
+                <button type="button" data-v="已有电子系统">已有业务系统但数据分散</button>
+                <button type="button" data-v="数据较规范">数据集中且较为规范</button>
+              </div>
+            </div>
+            <div class="diag-q">
+              <p class="diag-q-title">3. 最想解决的痛点</p>
+              <div class="diag-opts" data-q="pain">
+                <button type="button" data-v="知识查找难">知识查找难、经验留不住</button>
+                <button type="button" data-v="流程重复">流程重复、人力成本高</button>
+                <button type="button" data-v="响应慢">客户响应慢、转化差</button>
+                <button type="button" data-v="决策缺数据">决策缺乏数据支持</button>
+              </div>
+            </div>
+
+            <div class="diag-result" hidden>
+              <div class="diag-result-head">
+                <span class="seal-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+                <div><p class="diag-rec-label">初步建议</p><h4 class="diag-rec-title"></h4></div>
+              </div>
+              <p class="diag-rec-desc"></p>
+              <ul class="diag-rec-points"></ul>
+              <div class="diag-actions">
+                <button type="button" class="btn btn-p diag-fill">将诊断带入咨询表单<svg class="ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></button>
+                <button type="button" class="btn btn-g diag-reset">重新测试</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -319,6 +509,7 @@
         <nav class="foot-nav" aria-label="页脚导航">
           <a href="#about">关于我们</a>
           <a href="#vision">企业愿景</a>
+          <a href="#ai-landing">AI 落地</a>
           <a href="#services">核心服务</a>
           <a href="#contact">联系我们</a>
           <a href="mailto:contact@yksit.com">联系邮箱</a>

@@ -256,3 +256,121 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .about-art{max-width:22rem;margin-inline:auto}
   .hero{padding-top:8rem}
 }
+
+/* ============================================================
+   AI 落地专区 (ai-landing)
+   ============================================================ */
+.ai-landing{padding-top:6.5rem}
+.ai-scene-grid{margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.ai-scene-card{position:relative;border:1px solid var(--sep);background:rgba(255,255,255,.22);padding:2rem 1.7rem;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+.ai-scene-card:hover{transform:translateY(-6px);border-color:rgba(28,25,18,.4);box-shadow:0 14px 34px -18px rgba(28,25,18,.28)}
+.ai-scene-head{display:flex;align-items:center;gap:.9rem}
+.ai-scene-icon{display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;font-size:1.4rem;border:1px solid rgba(179,58,44,.35);border-radius:50%;background:rgba(179,58,44,.05)}
+.ai-scene-head h3{font-size:1.16rem;line-height:1.4}
+.ai-scene-en{font-size:.62rem;letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase;margin-top:.15rem}
+.ai-scene-desc{margin-top:1rem;font-size:.9rem;color:var(--ink-2);line-height:2}
+
+/* --- interactive demos --- */
+.demo{margin-top:1.3rem;border:1px dashed var(--sep);background:rgba(255,255,255,.35);padding:1rem}
+.demo-bar{display:flex;gap:.6rem}
+.demo-input{flex:1;min-width:0;font-family:var(--sans);font-size:.88rem;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--sep);border-radius:2px;padding:.55rem .8rem;outline:none;transition:border-color .2s}
+.demo-input:focus{border-color:var(--ink)}
+.demo-input::placeholder{color:var(--ink-3);opacity:.6}
+.demo-btn{flex-shrink:0;font-family:var(--serif);font-size:.85rem;letter-spacing:.1em;padding:.5rem 1.1rem;border-radius:2px;cursor:pointer;transition:all .2s}
+.demo-btn:disabled{opacity:.5;cursor:not-allowed}
+.demo-result{margin-top:1rem}
+.demo-result-q{font-family:var(--serif);font-size:.85rem;color:var(--ink-2);letter-spacing:.03em;margin-bottom:.6rem}
+.demo-result-q .demo-query{color:var(--seal)}
+.demo-hits{display:flex;flex-direction:column;gap:.55rem}
+.demo-hits li{border-left:2px solid var(--sep);padding:.45rem .7rem;background:rgba(255,255,255,.4);font-size:.78rem;color:var(--ink-2);line-height:1.8;transition:border-color .2s}
+.demo-hits li:hover{border-left-color:var(--seal)}
+.demo-hits .hit-src{display:block;font-family:var(--serif);font-size:.8rem;color:var(--ink);font-weight:600}
+.demo-hits .hit-score{float:right;font-family:var(--serif);font-size:.72rem;color:var(--seal);letter-spacing:.05em}
+.demo-note{margin-top:.7rem;font-size:.72rem;color:var(--ink-3);display:flex;align-items:center;gap:.5rem}
+.demo-note .seal-dot{display:inline-block;width:6px;height:6px;background:var(--seal);border-radius:2px;transform:rotate(45deg);flex-shrink:0}
+
+/* agent flow demo */
+.demo-flow{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem}
+.flow-node{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem .5rem;border:1px solid var(--sep);border-radius:3px;background:rgba(255,255,255,.5);font-family:var(--serif);text-align:center;transition:border-color .25s,background .25s,transform .25s;flex:1;min-width:5.6rem}
+.flow-node span{font-size:1.15rem;line-height:1}
+.flow-node p{font-size:.78rem;color:var(--ink);font-weight:600;margin-top:.2rem}
+.flow-node small{font-size:.62rem;color:var(--ink-3);letter-spacing:.02em}
+.flow-node.lit{border-color:var(--seal);background:rgba(179,58,44,.08);transform:translateY(-3px)}
+.flow-line{width:1.1rem;height:1px;background:var(--sep);flex-shrink:0}
+.demo-log{margin-top:.7rem;font-size:.8rem;color:#5a7d4e;line-height:1.9;background:rgba(90,125,78,.08);border:1px dashed rgba(90,125,78,.4);padding:.55rem .8rem}
+
+/* chat demo */
+.chat-window{height:9.2rem;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;padding:.1rem;margin-bottom:.6rem}
+.chat-msg{max-width:88%;font-size:.8rem;line-height:1.7;padding:.5rem .75rem;border-radius:3px;animation:chatIn .3s ease both}
+.chat-msg.bot{align-self:flex-start;background:rgba(28,25,18,.07);border:1px solid var(--sep);color:var(--ink-2)}
+.chat-msg.user{align-self:flex-end;background:var(--ink);color:var(--paper)}
+@keyframes chatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chat-bar{display:flex;gap:.6rem}
+
+/* --- 标准化 vs 定制化 --- */
+.ai-compare{margin-top:4.5rem;border:1px solid var(--sep);background:rgba(255,255,255,.22);padding:2.4rem 2rem}
+.ai-compare-head{text-align:center}
+.ai-compare-head h3{font-size:1.5rem;letter-spacing:.06em}
+.ai-compare-head p{margin-top:.6rem;font-size:.92rem;color:var(--ink-2)}
+.compare-grid{margin-top:2.2rem;display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:stretch}
+.compare-card{border:1px solid var(--sep);background:rgba(255,255,255,.4);padding:1.8rem 1.6rem;transition:transform .3s,border-color .3s}
+.compare-card:hover{transform:translateY(-4px)}
+.compare-lite{border-top:3px solid #3d6f8e}
+.compare-pro{border-top:3px solid var(--seal)}
+.compare-tag{font-family:var(--serif);font-size:.74rem;letter-spacing:.3em;color:var(--ink-3)}
+.compare-card h4{font-family:var(--serif);font-size:1.2rem;margin-top:.5rem;letter-spacing:.04em}
+.compare-card ul{margin-top:1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.compare-card li{display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;color:var(--ink-2)}
+.compare-card li .dot{width:6px;height:6px;background:var(--seal);border-radius:50%;margin-top:.55rem;flex-shrink:0}
+.compare-lite li .dot{background:#3d6f8e}
+.compare-vs{align-self:center;font-family:var(--serif);font-size:.8rem;letter-spacing:.3em;color:var(--ink-3);border:1px solid var(--sep);border-radius:50%;width:3.2rem;height:3.2rem;display:grid;place-items:center;background:var(--paper)}
+
+/* --- 落地四步法 --- */
+.ai-steps{margin-top:4.5rem;text-align:center}
+.ai-steps-title{font-size:1.5rem;letter-spacing:.08em}
+.steps-grid{margin-top:2.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.step-card{position:relative;border:1px solid var(--sep);background:rgba(255,255,255,.22);padding:1.8rem 1.4rem 1.6rem;text-align:left;transition:transform .3s,border-color .3s}
+.step-card:hover{transform:translateY(-5px);border-color:rgba(28,25,18,.4)}
+.step-num{position:absolute;top:1rem;right:1.1rem;font-family:var(--serif);font-size:2rem;font-weight:700;color:rgba(179,58,44,.18);line-height:1}
+.step-card h4{font-family:var(--serif);font-size:1.1rem;letter-spacing:.06em}
+.step-card p{margin-top:.7rem;font-size:.86rem;color:var(--ink-2);line-height:1.95}
+
+/* --- 交互式诊断 --- */
+.ai-diagnose{margin-top:4.5rem;border:1px solid var(--sep);border-top:3px solid var(--ink);background:rgba(255,255,255,.25);padding:2.6rem 2.4rem}
+.ai-diagnose .kicker{justify-content:flex-start}
+.ai-diagnose-head h3{margin-top:.9rem;font-size:1.5rem;letter-spacing:.05em}
+.ai-diagnose-head .sub{text-align:left;margin-inline:0;font-size:.92rem}
+.diag-body{margin-top:2rem;display:flex;flex-direction:column;gap:1.6rem}
+.diag-q-title{font-family:var(--serif);font-size:.96rem;font-weight:600;color:var(--ink);margin-bottom:.7rem;letter-spacing:.03em}
+.diag-opts{display:flex;flex-wrap:wrap;gap:.6rem}
+.diag-opts button{font-family:var(--sans);font-size:.86rem;color:var(--ink-2);background:rgba(255,255,255,.5);border:1px solid var(--sep);border-radius:2px;padding:.55rem 1.1rem;cursor:pointer;transition:all .2s;letter-spacing:.02em}
+.diag-opts button:hover{border-color:var(--ink)}
+.diag-opts button.sel{border-color:var(--seal);background:rgba(179,58,44,.08);color:var(--seal);font-weight:600}
+.diag-result{margin-top:.4rem;border:1px dashed rgba(179,58,44,.45);background:rgba(179,58,44,.04);padding:1.6rem 1.6rem 1.4rem;animation:chatIn .35s ease both}
+.diag-result-head{display:flex;align-items:center;gap:1rem}
+.diag-result-head .seal-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(179,58,44,.4);background:rgba(179,58,44,.06);color:var(--seal);flex-shrink:0}
+.diag-result-head .seal-ic svg{width:22px;height:22px}
+.diag-rec-label{font-size:.72rem;color:var(--ink-3);letter-spacing:.2em}
+.diag-rec-title{font-family:var(--serif);font-size:1.3rem;color:var(--seal);letter-spacing:.04em;margin-top:.2rem}
+.diag-rec-desc{margin-top:1rem;font-size:.92rem;color:var(--ink-2);line-height:2}
+.diag-rec-points{margin-top:.9rem;display:flex;flex-direction:column;gap:.55rem}
+.diag-rec-points li{display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;color:var(--ink-2)}
+.diag-rec-points li .dot{width:6px;height:6px;background:var(--seal);border-radius:50%;margin-top:.55rem;flex-shrink:0}
+.diag-actions{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.9rem}
+.diag-actions .btn{padding:.7rem 1.5rem;font-size:.92rem}
+
+/* --- AI 专区响应式 --- */
+@media (max-width:980px){
+  .ai-scene-grid{grid-template-columns:1fr;gap:1.6rem}
+  .steps-grid{grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .compare-grid{grid-template-columns:1fr;gap:1.4rem}
+  .compare-vs{width:2.6rem;height:2.6rem}
+  .diag-actions .btn{flex:1;justify-content:center}
+}
+@media (max-width:520px){
+  .ai-diagnose{padding:2rem 1.4rem}
+  .ai-compare{padding:2rem 1.3rem}
+  .steps-grid{grid-template-columns:1fr}
+  .diag-opts button{flex:1 1 100%}
+}
+
