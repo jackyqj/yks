@@ -36,7 +36,8 @@
   --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",ui-sans-serif,system-ui,sans-serif;
   --blur:18px;
 }
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+:root{--header-sticky-h:4.75rem}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:calc(var(--header-sticky-h) + env(safe-area-inset-top,0px) + .55rem)}
 body{
   font-family:var(--sans);background:var(--bg);color:var(--ink);
   line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
@@ -66,7 +67,7 @@ button,a,.btn{-webkit-tap-highlight-color:rgba(194,59,69,.12)}
   background-size:28px 28px;mask-image:radial-gradient(circle at 50% 30%,#000 20%,transparent 75%)}
 
 .container{margin-inline:auto;max-width:72rem;padding-inline:2rem}
-section{scroll-margin-top:calc(96px + env(safe-area-inset-top,0px))}
+section{scroll-margin-top:calc(var(--header-sticky-h) + env(safe-area-inset-top,0px) + .85rem)}
 .section{padding-block:6.5rem;position:relative}
 .section+.section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(28rem,55%);height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
 
@@ -382,6 +383,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
 @media (max-width:819px){
   .nav,.cta{display:none}
   .menu-btn{display:flex}
+  :root{--header-sticky-h:4.6rem}
   .site-header.scrolled{
     /* mobile/tablet: solid bar — frosted glass is too weak on real iOS Safari */
     background:#eef2f8!important;
@@ -389,13 +391,20 @@ html:not(.js) .reveal{opacity:1;transform:none}
     backdrop-filter:none!important;
   }
   .site-header.scrolled::before{background:#eef2f8;opacity:1}
+  /* Soft apron below solid nav: hides hard-bisected orphan lines while scrolling */
+  .site-header.scrolled::after{
+    content:"";position:absolute;left:0;right:0;top:100%;height:2.1rem;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,#eef2f8 0%,rgba(238,242,248,.97) 35%,rgba(238,242,248,.55) 70%,rgba(238,242,248,0) 100%);
+  }
+  section{scroll-margin-top:calc(var(--header-sticky-h) + env(safe-area-inset-top,0px) + 1.15rem)}
   .brand .en{display:none!important}
   .brand .cn{font-size:.95rem;letter-spacing:.02em}
   .brand .mark{width:34px;height:34px}
   .container{padding-inline:1.15rem}
   .section{padding-block:4.2rem}
   .section+.section::before{width:min(16rem,70%)}
-  section{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
+  /* section scroll-margin set with --header-sticky-h above */
+
   .header-inner{padding-block:.85rem}
   .mobile-menu{margin:.45rem .9rem 0;max-height:min(70vh,28rem);overflow:auto;-webkit-overflow-scrolling:touch}
   .hero{padding-top:calc(6.25rem + env(safe-area-inset-top,0px));padding-inline:1.15rem;padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px));min-height:auto}
@@ -433,7 +442,9 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .flow-line{display:none}
   .diag-opts button{width:100%;min-height:48px;text-align:left;border-radius:14px}
   .diag-actions .btn{width:100%}
-  .contact-form-card{padding:1.4rem 1.1rem}
+  .contact-left .sub{margin-top:1rem;margin-bottom:0;line-height:1.75}
+  .contact-cards{margin-top:1.15rem}
+  .contact-form-card{padding:1.4rem 1.1rem;margin-top:.35rem}
   .form-note{text-align:left}
   .brand-pillars{grid-template-columns:1fr}
   .proof-grid{grid-template-columns:1fr}
