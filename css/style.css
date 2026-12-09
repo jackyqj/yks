@@ -687,3 +687,17 @@ body.theme-soft-ui #contact-heading{text-wrap:balance}
 body.theme-soft-ui .field{display:flex;flex-direction:column;align-items:stretch}
 body.theme-soft-ui .field label{align-self:flex-start}
 body.theme-soft-ui .field input,body.theme-soft-ui .field textarea{width:100%;flex:none}
+
+/* t19u: mobile menu open — solid paper scrim under the header so page content
+   (hero tail line "业务里，而不止于演示。") cannot show below the menu card. */
+@media (max-width:819px){
+  body.theme-soft-ui.menu-open::after{
+    content:"";
+    position:fixed;inset:0;z-index:40;
+    background-color:var(--paper);
+    pointer-events:auto;
+  }
+  /* header's scrolled fade apron would cast a band under the menu card */
+  body.theme-soft-ui.menu-open .site-header.scrolled::after{display:none}
+  body.theme-soft-ui.menu-open .site-header.scrolled{box-shadow:none}
+}
