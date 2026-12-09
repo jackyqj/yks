@@ -354,3 +354,39 @@
     }
   }
 })();
+
+/* Soft UI preview: sliding segmented thumb for desktop nav (no library) */
+(() => {
+  const nav = document.querySelector('.nav');
+  if (!nav || !document.body.classList.contains('theme-soft-ui')) return;
+  const thumb = document.createElement('span');
+  thumb.className = 'nav-thumb';
+  thumb.setAttribute('aria-hidden', 'true');
+  nav.prepend(thumb);
+  let current = null;
+  const move = (el) => {
+    if (!el) { nav.classList.remove('has-thumb'); return; }
+    thumb.style.width = el.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+    nav.classList.add('has-thumb');
+  };
+  const sync = () => {
+    current = nav.querySelector('a.active');
+    move(current);
+  };
+  nav.addEventListener('mouseover', (e) => {
+    const a = e.target.closest('a');
+    if (a) move(a);
+  });
+  nav.addEventListener('mouseleave', () => move(current));
+  nav.addEventListener('focusin', (e) => {
+    const a = e.target.closest('a');
+    if (a) move(a);
+  });
+  nav.addEventListener('focusout', () => move(current));
+  const mo = new MutationObserver(sync);
+  nav.querySelectorAll('a').forEach((a) => mo.observe(a, { attributes: true, attributeFilter: ['class'] }));
+  window.addEventListener('resize', sync, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+  sync();
+})();
