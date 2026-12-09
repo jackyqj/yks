@@ -480,3 +480,224 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .steps-grid{grid-template-columns:1fr 1fr}
 }
 body.menu-open{overflow:hidden;touch-action:none}
+
+/* ============================================================
+   YKSIT · Soft UI / micro-interaction preview
+   Visual language studied from @dev_ya "November recap" (Motion):
+   warm paper canvas, solid white large-radius cards, soft shadows,
+   charcoal pill buttons, segmented thumb, springy short motion.
+   Scoped to body.theme-soft-ui; keeps mobile nav solid + safe areas.
+   ============================================================ */
+body.theme-soft-ui{
+  --paper:#f0efec;
+  --paper-2:#e9e8e4;
+  --card:#ffffff;
+  --ink:#171717;
+  --ink-2:#525252;
+  --ink-3:#8f8f8c;
+  --line:rgba(23,23,23,.07);
+  --line-strong:rgba(23,23,23,.13);
+  --charcoal:#151515;
+  --track:#f1f0ed;
+  --ok:#1f9d5a;
+  --ok-soft:#e6f5ec;
+  --seal:#c23b45;
+  --spring:cubic-bezier(.22,1.18,.36,1);
+  --soft-shadow:0 1px 1px rgba(20,18,14,.03),0 10px 24px -12px rgba(30,26,20,.12),0 28px 60px -30px rgba(30,26,20,.16);
+  --soft-shadow-hover:0 2px 3px rgba(20,18,14,.04),0 18px 34px -14px rgba(30,26,20,.18),0 36px 70px -30px rgba(30,26,20,.2);
+  background:var(--paper);color:var(--ink);
+}
+body.theme-soft-ui .bg-mesh{
+  background:var(--paper);
+}
+body.theme-soft-ui .bg-mesh .orb,
+body.theme-soft-ui .bg-mesh .grid-fade{display:none}
+body.theme-soft-ui .bg-mesh::after{
+  content:"";position:absolute;inset:0;opacity:.32;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .23 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+body.theme-soft-ui .hero-ink{display:none}
+
+/* solid white cards */
+body.theme-soft-ui .glass,
+body.theme-soft-ui .service-card,
+body.theme-soft-ui .ai-scene-card,
+body.theme-soft-ui .proof-card,
+body.theme-soft-ui .compare-card,
+body.theme-soft-ui .step-card,
+body.theme-soft-ui .contact-card,
+body.theme-soft-ui .contact-form-card,
+body.theme-soft-ui .trust-bar,
+body.theme-soft-ui .ai-compare,
+body.theme-soft-ui .ai-diagnose,
+body.theme-soft-ui .pillar,
+body.theme-soft-ui .stat,
+body.theme-soft-ui .mobile-menu,
+body.theme-soft-ui .demo{
+  background:var(--card);
+  border:1px solid rgba(23,23,23,.05);
+  box-shadow:var(--soft-shadow);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+body.theme-soft-ui .service-card::before,
+body.theme-soft-ui .ai-scene-card::before,
+body.theme-soft-ui .proof-card::before,
+body.theme-soft-ui .contact-form-card::before,
+body.theme-soft-ui .ai-diagnose::before,
+body.theme-soft-ui .compare-card::before{box-shadow:none}
+body.theme-soft-ui .service-card,
+body.theme-soft-ui .ai-scene-card,
+body.theme-soft-ui .proof-card,
+body.theme-soft-ui .ai-compare,
+body.theme-soft-ui .ai-diagnose,
+body.theme-soft-ui .contact-form-card{border-radius:30px}
+body.theme-soft-ui .step-card,
+body.theme-soft-ui .contact-card,
+body.theme-soft-ui .compare-card{border-radius:24px}
+body.theme-soft-ui .trust-bar{border-radius:26px}
+body.theme-soft-ui .demo{border:1px solid rgba(23,23,23,.06);border-style:solid;background:#fafaf8;border-radius:22px;box-shadow:none}
+body.theme-soft-ui .ai-diagnose{border-top:1px solid rgba(23,23,23,.05)}
+body.theme-soft-ui .contact-form-card{border-top:1px solid rgba(23,23,23,.05)}
+
+@media (hover:hover){
+  body.theme-soft-ui .service-card:hover,
+  body.theme-soft-ui .ai-scene-card:hover,
+  body.theme-soft-ui .proof-card:hover,
+  body.theme-soft-ui .step-card:hover,
+  body.theme-soft-ui .compare-card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--soft-shadow-hover);
+  }
+}
+body.theme-soft-ui .service-card,
+body.theme-soft-ui .ai-scene-card,
+body.theme-soft-ui .proof-card,
+body.theme-soft-ui .step-card,
+body.theme-soft-ui .compare-card,
+body.theme-soft-ui .contact-card{transition:transform .45s var(--spring),box-shadow .45s var(--spring),background .25s}
+
+/* typography: clean sans, bold dark titles */
+body.theme-soft-ui h1,body.theme-soft-ui h2,body.theme-soft-ui h3,body.theme-soft-ui h4{font-family:var(--sans);letter-spacing:-.01em;color:var(--ink)}
+body.theme-soft-ui .hero h1{font-weight:700;letter-spacing:-.015em}
+body.theme-soft-ui .hero-sub{font-family:var(--sans)}
+body.theme-soft-ui .trust-val,body.theme-soft-ui .contact-card .cc-value,body.theme-soft-ui .diag-rec-title{font-family:var(--sans)}
+body.theme-soft-ui .hero-kicker{letter-spacing:.18em}
+
+/* buttons: charcoal primary, white secondary */
+body.theme-soft-ui .btn{border-radius:16px;letter-spacing:.01em;transition:transform .35s var(--spring),box-shadow .35s var(--spring),background .2s,border-color .2s}
+body.theme-soft-ui .btn-p{background:var(--charcoal);color:#fff;box-shadow:0 1px 1px rgba(0,0,0,.12),0 10px 22px -12px rgba(0,0,0,.45)}
+body.theme-soft-ui .btn-p:hover{filter:none;background:#242424;transform:translateY(-1px)}
+body.theme-soft-ui .btn-p:active{transform:scale(.965);transition-duration:.12s}
+body.theme-soft-ui .btn-g{background:#fff;color:var(--ink);border:1px solid rgba(23,23,23,.1);box-shadow:0 1px 2px rgba(20,18,14,.04);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.theme-soft-ui .btn-g:hover{background:#fafaf8;border-color:rgba(23,23,23,.18)}
+body.theme-soft-ui .btn-g:active{transform:scale(.965);transition-duration:.12s}
+body.theme-soft-ui .cta{background:var(--charcoal);border:1px solid rgba(255,255,255,.08);border-radius:14px;box-shadow:0 1px 1px rgba(0,0,0,.1),0 8px 18px -10px rgba(0,0,0,.4);transition:transform .35s var(--spring),background .2s}
+body.theme-soft-ui .cta:hover{filter:none;background:#242424}
+body.theme-soft-ui .cta:active{transform:scale(.96)}
+
+/* desktop nav as segmented track with sliding thumb */
+body.theme-soft-ui .nav{
+  position:relative;
+  background:var(--track);
+  border:1px solid rgba(23,23,23,.05);
+  box-shadow:inset 0 1px 2px rgba(20,18,14,.05);
+  border-radius:16px;
+  padding:.26rem;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+body.theme-soft-ui .nav .nav-thumb{
+  position:absolute;top:.26rem;bottom:.26rem;left:0;width:0;border-radius:12px;
+  background:#fff;box-shadow:0 1px 1px rgba(20,18,14,.05),0 4px 10px -4px rgba(20,18,14,.16),0 0 0 1px rgba(23,23,23,.04);
+  transform:translateX(0);
+  transition:transform .5s var(--spring),width .5s var(--spring),opacity .25s;
+  opacity:0;pointer-events:none;z-index:0;
+}
+body.theme-soft-ui .nav.has-thumb .nav-thumb{opacity:1}
+body.theme-soft-ui .nav a{z-index:1;border-radius:12px;color:var(--ink-3);transition:color .25s}
+body.theme-soft-ui .nav a:hover,body.theme-soft-ui .nav a.active{background:transparent;box-shadow:none;color:var(--ink)}
+
+/* menu button / mobile menu solid */
+body.theme-soft-ui .menu-btn{background:#fff;border:1px solid rgba(23,23,23,.07);border-radius:14px;box-shadow:0 1px 2px rgba(20,18,14,.05),0 6px 14px -8px rgba(20,18,14,.18);-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform .3s var(--spring)}
+body.theme-soft-ui .menu-btn:active{transform:scale(.94)}
+body.theme-soft-ui .mobile-menu{background:#fff;border-radius:22px}
+body.theme-soft-ui .mobile-menu a{transition:background .2s,color .2s}
+body.theme-soft-ui .mobile-menu .m-cta{background:var(--charcoal);color:#fff;border-color:var(--charcoal);border-radius:14px}
+
+/* sticky header: desktop = solid paper, mobile stays solid (round2 fix) */
+body.theme-soft-ui .site-header.scrolled{
+  background:var(--paper);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border-bottom-color:rgba(23,23,23,.06);
+  box-shadow:0 10px 24px -22px rgba(20,18,14,.35);
+}
+body.theme-soft-ui .site-header.scrolled::before{background:var(--paper)}
+
+/* diagnose option chips */
+body.theme-soft-ui .diag-opts button{background:var(--track);border:1px solid transparent;color:var(--ink-2);border-radius:14px;box-shadow:none;transition:transform .35s var(--spring),background .2s,box-shadow .3s var(--spring),color .2s}
+body.theme-soft-ui .diag-opts button:hover{background:#eceae6;border-color:transparent}
+body.theme-soft-ui .diag-opts button:active{transform:scale(.96)}
+body.theme-soft-ui .diag-opts button.sel{background:#fff;color:var(--ink);border-color:rgba(23,23,23,.08);box-shadow:0 1px 1px rgba(20,18,14,.04),0 6px 14px -6px rgba(20,18,14,.2),0 0 0 1.5px var(--ok)}
+body.theme-soft-ui .diag-result{border:1px solid rgba(31,157,90,.2);background:var(--ok-soft);animation:softPop .45s var(--spring) both}
+body.theme-soft-ui .diag-result-head .seal-ic{background:#fff;border-color:rgba(31,157,90,.35);color:var(--ok);border-radius:14px}
+body.theme-soft-ui .diag-rec-title{color:var(--ink)}
+
+/* flow demo nodes */
+body.theme-soft-ui .flow-node{background:#fff;border:1px solid rgba(23,23,23,.07);border-radius:16px;transition:transform .4s var(--spring),border-color .25s,box-shadow .4s var(--spring)}
+body.theme-soft-ui .flow-node.lit{border-color:rgba(31,157,90,.45);background:var(--ok-soft);transform:translateY(-2px)}
+body.theme-soft-ui .flow-node.lit .flow-ic{color:var(--ok)}
+body.theme-soft-ui .demo-btn{border-radius:14px!important}
+
+/* inputs */
+body.theme-soft-ui .demo-input,body.theme-soft-ui .field input,body.theme-soft-ui .field textarea{background:#f7f6f4;border:1px solid rgba(23,23,23,.07);border-radius:14px;transition:border-color .2s,box-shadow .25s,background .2s}
+body.theme-soft-ui .demo-input:focus,body.theme-soft-ui .field input:focus,body.theme-soft-ui .field textarea:focus{background:#fff;border-color:rgba(23,23,23,.28);box-shadow:0 0 0 4px rgba(23,23,23,.06)}
+
+/* chat */
+body.theme-soft-ui .chat-msg.user{background:var(--track);color:var(--ink)}
+body.theme-soft-ui .chat-msg.bot{background:#fff}
+
+/* footer */
+body.theme-soft-ui footer{background:transparent;border-top:1px solid rgba(23,23,23,.06);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* reveal: short springy rise */
+html.js body.theme-soft-ui .reveal{transform:translateY(14px) scale(.985);transition:opacity .55s ease,transform .7s var(--spring)}
+html.js body.theme-soft-ui .reveal.visible{opacity:1;transform:none}
+@keyframes softPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  body.theme-soft-ui .nav .nav-thumb{transition:none}
+  html.js body.theme-soft-ui .reveal{transform:none}
+  body.theme-soft-ui .btn,.cta{transition:none}
+}
+@media (max-width:819px){
+  body.theme-soft-ui .site-header.scrolled{
+    background:var(--paper)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  body.theme-soft-ui .site-header.scrolled::before{background:var(--paper)}
+  body.theme-soft-ui .site-header.scrolled::after{
+    background:linear-gradient(180deg,var(--paper) 0%,rgba(240,239,236,.97) 35%,rgba(240,239,236,.55) 70%,rgba(240,239,236,0) 100%);
+  }
+}
+body.theme-soft-ui h2.title,
+body.theme-soft-ui .ai-diagnose-head h3,
+body.theme-soft-ui #contact-heading{text-wrap:balance}
+/* form fields: stack label above control (pre-existing inline layout made company/message labels sit beside the field) */
+body.theme-soft-ui .field{display:flex;flex-direction:column;align-items:stretch}
+body.theme-soft-ui .field label{align-self:flex-start}
+body.theme-soft-ui .field input,body.theme-soft-ui .field textarea{width:100%;flex:none}
+
+/* t19u: mobile menu open — solid paper scrim under the header so page content
+   (hero tail line "业务里，而不止于演示。") cannot show below the menu card. */
+@media (max-width:819px){
+  body.theme-soft-ui.menu-open::after{
+    content:"";
+    position:fixed;inset:0;z-index:40;
+    background-color:var(--paper);
+    pointer-events:auto;
+  }
+  /* header's scrolled fade apron would cast a band under the menu card */
+  body.theme-soft-ui.menu-open .site-header.scrolled::after{display:none}
+  body.theme-soft-ui.menu-open .site-header.scrolled{box-shadow:none}
+}
