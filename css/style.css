@@ -702,44 +702,38 @@ body.theme-soft-ui .field input,body.theme-soft-ui .field textarea{width:100%;fl
   body.theme-soft-ui.menu-open .site-header.scrolled{box-shadow:none}
 }
 
-/* t20u: ai-scene cards mobile — avoid nowrap clipping / demo overflow */
+/* t20u: ai-scene cards mobile — wrap at word/punctuation boundaries, never clip or mid-word split */
 @media (max-width:819px){
-  /* Soft UI large radius can clip overflowing glyphs on WebKit; keep content paint inside by wrapping, not clipping */
   .ai-scene-card{overflow:visible}
   body.theme-soft-ui .ai-scene-card{overflow:visible}
+  /* Keep CJK line-break strict (from base). Do NOT use overflow-wrap:anywhere / line-break:auto — they split words mid-glyph. */
   .ai-scene-desc{
-    overflow-wrap:anywhere;
+    overflow-wrap:break-word;
     word-break:normal;
-    line-break:auto; /* allow wrap before long phrases; was strict */
+    line-break:strict;
     padding-inline-end:.35rem;
   }
-  /* Keep short terms together when they fit; as a box they move to the next line as a whole instead of spilling */
+  /* Short protected terms: stay together; as inline-block they move to the next line as a whole when space is tight */
   .ai-scene-desc .nowrap{
     display:inline-block;
     max-width:100%;
     white-space:nowrap;
     vertical-align:baseline;
   }
-  /* Flow demo: 2x2 grid stays inside card; shrink node padding on narrow phones */
+  /* Flow demo: 2x2 stays inside card without shrinking type harshly */
   .demo-flow{gap:.45rem;width:100%;box-sizing:border-box}
   .flow-node{
     min-width:0;
     flex:1 1 calc(50% - .45rem);
     max-width:calc(50% - .23rem);
     box-sizing:border-box;
-    padding:.5rem .35rem;
+    padding:.5rem .4rem;
   }
-  .flow-node small{display:block;max-width:100%;overflow-wrap:anywhere;line-height:1.35}
-  /* Chat / RAG demos: controls must not exceed card */
+  .flow-node small{display:block;max-width:100%;line-height:1.35;overflow-wrap:break-word}
   .demo{max-width:100%;box-sizing:border-box}
   .demo-bar,.chat-bar{max-width:100%;box-sizing:border-box}
   .demo-input,.chat-bar .demo-input,.demo-bar .demo-input{max-width:100%;box-sizing:border-box}
   .ai-scene-head{align-items:flex-start}
   .ai-scene-head > div{min-width:0;flex:1}
-  .ai-scene-head h3{overflow-wrap:anywhere}
-}
-@media (max-width:390px){
-  .flow-node{padding:.45rem .3rem}
-  .flow-node p{font-size:.74rem}
-  .flow-node small{font-size:.58rem}
+  .ai-scene-head h3{overflow-wrap:break-word;line-break:strict}
 }
