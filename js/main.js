@@ -390,3 +390,121 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
   sync();
 })();
+
+/* t24u preview stronger: path flow — draw thin connectors between the landing steps and
+   between the agent flow nodes, following whatever layout the grid/flex produces
+   (row, 2x2 or column). Measures positions only; never reorders content.
+   Dot radius bumped one notch for clearer preview (still Soft UI). */
+(() => {
+  if (!document.body.classList.contains('theme-soft-ui')) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const groups = [
+    { root: document.querySelector('.steps-grid'), item: '.step-card' },
+    { root: document.querySelector('.demo-flow'), item: '.flow-node' },
+  ].filter((g) => g.root);
+
+  const mk = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+  };
+
+  const boxes = (g) => {
+    const base = g.root.getBoundingClientRect();
+    return [...g.root.querySelectorAll(':scope > ' + g.item)].map((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        l: r.left - base.left, t: r.top - base.top, r: r.right - base.left, b: r.bottom - base.top,
+        cx: (r.left + r.right) / 2 - base.left, cy: (r.top + r.bottom) / 2 - base.top,
+        w: r.width, h: r.height,
+      };
+    });
+  };
+
+  const overlap = (a1, a2, b1, b2) => Math.min(a2, b2) - Math.max(a1, b1);
+
+  // Build connector polylines in the gutters between consecutive items.
+  const segments = (bs) => {
+    const segs = [];
+    for (let i = 0; i < bs.length - 1; i++) {
+      const a = bs[i], b = bs[i + 1];
+      const vOv = overlap(a.t, a.b, b.t, b.b);
+      const hOv = overlap(a.l, a.r, b.l, b.r);
+      if (b.l >= a.r - 1 && vOv > Math.min(a.h, b.h) * 0.5) {
+        // same row, next is to the right
+        const y = (Math.max(a.t, b.t) + Math.min(a.b, b.b)) / 2;
+        segs.push([[a.r, y], [b.l, y]]);
+      } else if (b.t >= a.b - 1 && hOv > Math.min(a.w, b.w) * 0.5) {
+        // next is below, same column (or spans it)
+        const x = (Math.max(a.l, b.l) + Math.min(a.r, b.r)) / 2;
+        segs.push([[x, a.b], [x, b.t]]);
+      } else if (b.t >= a.b - 1) {
+        // row wrap: down from a into the row gutter, across, down into b
+        const y = (a.b + b.t) / 2;
+        segs.push([[a.cx, a.b], [a.cx, y], [b.cx, y], [b.cx, b.t]]);
+      } else if (b.l >= a.r - 1) {
+        const x = (a.r + b.l) / 2;
+        segs.push([[a.r, a.cy], [x, a.cy], [x, b.cy], [b.l, b.cy]]);
+      }
+    }
+    return segs;
+  };
+
+  const toPath = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+
+  const draw = (g) => {
+    let svg = g.root.querySelector(':scope > .flow-track');
+    if (!svg) {
+      svg = mk('svg', { class: 'flow-track', 'aria-hidden': 'true', focusable: 'false' });
+      g.root.insertBefore(svg, g.root.firstChild);
+    }
+    const bs = boxes(g);
+    const segs = segments(bs);
+    const key = JSON.stringify(segs.map((s) => s.map((p) => p.map((v) => Math.round(v)))));
+    if (svg.dataset.key === key) return;
+    svg.dataset.key = key;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = g.root.clientWidth, H = g.root.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    const n = segs.length || 1;
+    const dur = window.matchMedia('(max-width:819px)').matches ? 12 : 9;
+    segs.forEach((pts, i) => {
+      const d = toPath(pts);
+      svg.appendChild(mk('path', { class: 'ft-seg', d }));
+      const dot = mk('circle', { class: 'ft-dot', r: 4.2, cx: 0, cy: 0 });
+      dot.style.offsetPath = 'path("' + d + '")';
+      dot.style.setProperty('--ft-dur', dur + 's');
+      // each dot travels during the first ~28% of its slot; slots run in order
+      dot.style.setProperty('--ft-delay', (-(dur - (dur / n) * i)).toFixed(2) + 's');
+      svg.appendChild(dot);
+    });
+    svg.classList.toggle('is-live', !reduce.matches);
+  };
+
+  const drawAll = () => groups.forEach(draw);
+  let raf = 0;
+  const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawAll); };
+
+  drawAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  window.addEventListener('load', schedule);
+  window.addEventListener('resize', schedule, { passive: true });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(schedule);
+    groups.forEach((g) => ro.observe(g.root));
+  }
+  if (reduce.addEventListener) reduce.addEventListener('change', () => {
+    groups.forEach((g) => { const s = g.root.querySelector('.flow-track'); if (s) s.classList.toggle('is-live', !reduce.matches); });
+  });
+
+  // pause travelling dots while their track is offscreen
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { en.target.style.animationPlayState = ''; en.target.querySelectorAll('.ft-dot').forEach((d) => { d.style.animationPlayState = en.isIntersecting ? 'running' : 'paused'; }); });
+    });
+    groups.forEach((g) => io.observe(g.root));
+  }
+})();
