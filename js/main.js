@@ -391,9 +391,10 @@
   sync();
 })();
 
-/* t23u preview: path flow — draw thin connectors between the landing steps and
+/* t24u preview stronger: path flow — draw thin connectors between the landing steps and
    between the agent flow nodes, following whatever layout the grid/flex produces
-   (row, 2x2 or column). Measures positions only; never reorders content. */
+   (row, 2x2 or column). Measures positions only; never reorders content.
+   Dot radius bumped one notch for clearer preview (still Soft UI). */
 (() => {
   if (!document.body.classList.contains('theme-soft-ui')) return;
   const NS = 'http://www.w3.org/2000/svg';
@@ -473,7 +474,7 @@
     segs.forEach((pts, i) => {
       const d = toPath(pts);
       svg.appendChild(mk('path', { class: 'ft-seg', d }));
-      const dot = mk('circle', { class: 'ft-dot', r: 2.6, cx: 0, cy: 0 });
+      const dot = mk('circle', { class: 'ft-dot', r: 4.2, cx: 0, cy: 0 });
       dot.style.offsetPath = 'path("' + d + '")';
       dot.style.setProperty('--ft-dur', dur + 's');
       // each dot travels during the first ~28% of its slot; slots run in order

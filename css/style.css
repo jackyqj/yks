@@ -739,14 +739,13 @@ body.theme-soft-ui .field input,body.theme-soft-ui .field textarea{width:100%;fl
 }
 
 /* ==========================================================================
-   t23u preview: soft float + flow (items 1 & 3 only)
-   1) faint warm-grey halos drifting behind the hero + gentle hero logo float
-   3) thin connector lines with a small travelling dot between the four
-      landing steps and between the agent flow nodes
+   t24u preview stronger: soft float + flow (items 1 & 3 only)
+   One-notch stronger warm-grey halos + clearer travelling path dots.
+   Still Soft UI paper — no Liquid Glass color orbs / ink mountain.
    Decorative only: pointer-events none, aria-hidden. No layout changes.
    ========================================================================== */
 
-/* --- 1) paper halos --- */
+/* --- 1) paper halos (stronger centre ~0.22–0.26, larger drift) --- */
 .hero-aura{display:none}
 body.theme-soft-ui .hero-aura{
   display:block;position:absolute;inset:0;z-index:0;
@@ -758,30 +757,30 @@ body.theme-soft-ui .hero-aura .aura{
 }
 body.theme-soft-ui .hero-aura .aura-a{
   width:min(62vw,46rem);height:min(62vw,46rem);left:-14%;top:-10%;
-  background:radial-gradient(circle at 50% 50%,rgba(146,132,110,.13) 0%,rgba(146,132,110,.07) 38%,rgba(146,132,110,0) 70%);
+  background:radial-gradient(circle at 50% 50%,rgba(146,132,110,.24) 0%,rgba(146,132,110,.12) 38%,rgba(146,132,110,0) 70%);
   animation:auraDriftA 22s ease-in-out infinite alternate;
 }
 body.theme-soft-ui .hero-aura .aura-b{
   width:min(56vw,42rem);height:min(56vw,42rem);right:-16%;top:18%;
-  background:radial-gradient(circle at 50% 50%,rgba(128,122,112,.12) 0%,rgba(128,122,112,.065) 40%,rgba(128,122,112,0) 70%);
+  background:radial-gradient(circle at 50% 50%,rgba(128,122,112,.23) 0%,rgba(128,122,112,.12) 40%,rgba(128,122,112,0) 70%);
   animation:auraDriftB 27s ease-in-out infinite alternate;
 }
 body.theme-soft-ui .hero-aura .aura-c{
   width:min(50vw,38rem);height:min(50vw,38rem);left:28%;bottom:-22%;
-  background:radial-gradient(circle at 50% 50%,rgba(160,140,112,.11) 0%,rgba(160,140,112,.06) 40%,rgba(160,140,112,0) 70%);
+  background:radial-gradient(circle at 50% 50%,rgba(160,140,112,.22) 0%,rgba(160,140,112,.11) 40%,rgba(160,140,112,0) 70%);
   animation:auraDriftC 19s ease-in-out infinite alternate;
 }
 @keyframes auraDriftA{
   from{transform:translate3d(0,0,0) scale(1)}
-  to{transform:translate3d(9%,7%,0) scale(1.08)}
+  to{transform:translate3d(16%,12%,0) scale(1.12)}
 }
 @keyframes auraDriftB{
   from{transform:translate3d(0,0,0) scale(1.04)}
-  to{transform:translate3d(-10%,-6%,0) scale(.96)}
+  to{transform:translate3d(-18%,-11%,0) scale(.92)}
 }
 @keyframes auraDriftC{
   from{transform:translate3d(0,0,0) scale(1)}
-  to{transform:translate3d(-7%,-9%,0) scale(1.1)}
+  to{transform:translate3d(-14%,-15%,0) scale(1.14)}
 }
 /* content stays above the halos (hero-inner / scroll-cue are z-index 2) */
 body.theme-soft-ui .hero .trust-bar{position:relative;z-index:2}
@@ -793,7 +792,7 @@ body.theme-soft-ui .hero-seal img{animation:heroSealFloat 6.5s ease-in-out infin
   50%{transform:translate3d(0,-6px,0)}
 }
 
-/* --- 3) path flow --- */
+/* --- 3) path flow (larger/clearer dot + darker connectors) --- */
 .flow-track{display:none}
 body.theme-soft-ui .flow-track{
   display:block;position:absolute;left:0;top:0;width:100%;height:100%;
@@ -807,12 +806,12 @@ body.theme-soft-ui .demo-flow > .flow-line{background:transparent}
 body.theme-soft-ui .steps-grid > .step-card,
 body.theme-soft-ui .demo-flow > .flow-node{z-index:1}
 body.theme-soft-ui .flow-track .ft-seg{
-  fill:none;stroke:rgba(23,23,23,.15);stroke-width:1;stroke-linecap:round;
+  fill:none;stroke:rgba(23,23,23,.28);stroke-width:1.25;stroke-linecap:round;
 }
 body.theme-soft-ui .flow-track .ft-dot{
   fill:#c23b45;opacity:0;
   offset-rotate:0deg;
-  filter:drop-shadow(0 0 3px rgba(194,59,69,.45));
+  filter:drop-shadow(0 0 5px rgba(194,59,69,.75));
 }
 body.theme-soft-ui .flow-track.is-live .ft-dot{
   animation:ftTravel var(--ft-dur,9s) linear infinite;
@@ -820,20 +819,19 @@ body.theme-soft-ui .flow-track.is-live .ft-dot{
 }
 @keyframes ftTravel{
   0%{offset-distance:0%;opacity:0}
-  4%{opacity:.9}
-  22%{opacity:.9}
+  4%{opacity:1}
+  22%{opacity:1}
   28%{offset-distance:100%;opacity:0}
   100%{offset-distance:100%;opacity:0}
 }
 
-/* mobile: fainter, slower, smaller travel */
+/* mobile: same halo strength as desktop (no extra fade); slightly slower drift */
 @media (max-width:819px){
-  body.theme-soft-ui .hero-aura{opacity:.62}
   body.theme-soft-ui .hero-aura .aura-a{animation-duration:30s}
   body.theme-soft-ui .hero-aura .aura-b{animation-duration:36s}
-  body.theme-soft-ui .hero-aura .aura-c{display:none}
+  body.theme-soft-ui .hero-aura .aura-c{animation-duration:26s}
   body.theme-soft-ui .hero-seal img{animation-duration:8s;animation-name:heroSealFloatSoft}
-  body.theme-soft-ui .flow-track .ft-seg{stroke:rgba(23,23,23,.13)}
+  body.theme-soft-ui .flow-track .ft-seg{stroke:rgba(23,23,23,.22)}
 }
 @keyframes heroSealFloatSoft{
   0%,100%{transform:translate3d(0,0,0)}
